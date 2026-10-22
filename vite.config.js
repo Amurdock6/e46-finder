@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, transformWithOxc } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
@@ -8,6 +8,18 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
+      {
+        name: 'jsx-in-js',
+        enforce: 'pre',
+        transform(code, id) {
+          if (!/\/src\/.*\.js$/.test(id)) return;
+          return transformWithOxc(code, id, {
+            lang: 'jsx',
+            jsx: { runtime: 'automatic', refresh: mode === 'development' },
+            sourcemap: true,
+          });
+        },
+      },
       react({
         include: /\.(js|jsx|ts|tsx)$/,
       }),
@@ -16,17 +28,10 @@ export default defineConfig(({ mode }) => {
       'process.env.REACT_APP_BACKEND_URL': JSON.stringify(backendUrl),
       'process.env.REACT_APP_GOOGLE_CLIENT_ID': JSON.stringify(googleClientId),
     },
-    esbuild: {
-      loader: 'jsx',
-      include: /src\/.*\.jsx?$/,
-      exclude: [],
-    },
     optimizeDeps: {
       entries: ['index.html'],
-      esbuildOptions: {
-        loader: {
-          '.js': 'jsx',
-        },
+      rolldownOptions: {
+        moduleTypes: { '.js': 'jsx' },
       },
     },
     test: {

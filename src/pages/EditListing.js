@@ -6,7 +6,7 @@
  */
 import { useEffect, useState, useMemo } from 'react';
 import axios from 'axios';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import NavBar from '../componets/NavBar/NavBar';
 import Footer from '../componets/Footer/Footer';
 import '../css/CreateListing.css';

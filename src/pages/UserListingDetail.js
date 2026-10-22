@@ -4,7 +4,7 @@
  * - Fetches detail from `GET /userlistings/:id` (with fallback to `GET /userlistings`).
  */
 import { useEffect, useState, useMemo } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 import axios from 'axios';
 import NavBar from '../componets/NavBar/NavBar';
 import Footer from '../componets/Footer/Footer';

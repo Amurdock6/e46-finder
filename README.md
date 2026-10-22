@@ -5,7 +5,7 @@ Overview
 - Backend API is separate (Node/Express + MongoDB). Original backend repo: https://github.com/Amurdock6/E46_BackEnd
 
 Quick Start
-- Requirements: Node 20.19+ recommended
+- Requirements: Node 22.22.2+, 24.15+, or 26+. `.nvmrc` selects Node 22.23.4.
 - Env: create `.env` in project root with:
   - `REACT_APP_BACKEND_URL=http://localhost:5000` (or `VITE_BACKEND_URL=http://localhost:5000`)
   - `REACT_APP_GOOGLE_CLIENT_ID=...apps.googleusercontent.com` (or `VITE_GOOGLE_CLIENT_ID`) to enable Sign in with Google
@@ -32,6 +32,12 @@ Deploy
 - Production builds are written to `dist/`.
 - Ensure CORS and cookie settings in the backend allow your domain and HTTPS.
 - Configure the same Web application client ID in the frontend and backend, and add each frontend origin to the client's Authorized JavaScript origins in Google Cloud.
+
+Dependency Maintenance
+- Use `npm ci` to install the committed lockfile, then `npm test`, `npm run build`, and `npm audit` to verify updates.
+- The frontend uses React 19, React Router 8, Material UI 9, Vite 8, and Vitest 5. Router imports come from `react-router`.
+- Vite uses Oxc to support the existing JSX in `.js` files. Web Vitals uses the `on*` APIs and INP in place of FID.
+- Unused legacy Google API and analytics packages have been removed. Set the hosting build's Node version to a supported version before deploying.
 
 Troubleshooting
 - Listings not updating: clear `localStorage['listings']`, ensure backend `/scrape` is reachable.

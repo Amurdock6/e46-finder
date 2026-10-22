@@ -1,7 +1,7 @@
-import { BrowserRouter as Router, Route, Routes, Link, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes, Link, Navigate } from 'react-router'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCircleArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import NavBar from "../componets/NavBar/NavBar"
 import Footer from '../componets/Footer/Footer'
 import '../css/Logout.css'

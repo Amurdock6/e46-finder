@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Route, Routes, useParams } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes, useParams } from 'react-router'
 import Logout from './pages/Logout'
 import Login from './pages/login'
 import Register from './pages/register'
@@ -22,7 +22,7 @@ function App() {
 
   return (
     <>
-      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Router>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/about" element={<About />} />

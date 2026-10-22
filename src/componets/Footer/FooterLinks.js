@@ -1,5 +1,5 @@
 import Logo from '../../logos-icons/e46-logo.jpg'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router'
 
 function FooterLinks() {
     const { pathname } = useLocation();

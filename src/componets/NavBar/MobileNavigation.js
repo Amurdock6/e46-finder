@@ -3,7 +3,7 @@
  * - Hamburger menu for small screens. Locks page scroll while open to keep the menu focused.
  */
 import MobileNavLinks from './MobileNavLinks.js'
-import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router'
 import classes from './NavBar.module.css'
 import {FcMenu} from 'react-icons/fc'
 import {IoMdClose} from 'react-icons/io'

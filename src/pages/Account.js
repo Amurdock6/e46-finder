@@ -10,7 +10,7 @@ import Footer from '../componets/Footer/Footer'
 import Listing from '../componets/Listings/Listing'
 import '../css/Account.css'
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSquareXmark, faPenToSquare } from '@fortawesome/free-solid-svg-icons';
 
