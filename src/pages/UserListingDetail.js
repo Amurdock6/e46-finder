@@ -5,7 +5,7 @@
  */
 import { useEffect, useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router';
-import axios from 'axios';
+import http from '../http';
 import NavBar from '../componets/NavBar/NavBar';
 import Footer from '../componets/Footer/Footer';
 import '../css/UserListingDetail.css';
@@ -27,10 +27,10 @@ const UserListingDetail = () => {
             try {
                 let data = null;
                 try {
-                    const resp = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanId}`, { withCredentials: true });
+                    const resp = await http.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanId}`);
                     data = resp.data;
                 } catch (_) {
-                    const resp = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, { withCredentials: true });
+                    const resp = await http.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`);
                     const arr = resp.data || [];
                     data = arr.find(l => (l.listingId === cleanId));
                 }

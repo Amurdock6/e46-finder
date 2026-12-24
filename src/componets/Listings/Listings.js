@@ -5,7 +5,7 @@
  * - Chooses a stable React key and passes the correct `timeleft` shape to child Listing:
  *   - Prefer `timeLeftText` (e.g., "3 days" or "hh:mm:ss") then fallback to ISO `expiresAt`.
  */
-import axios from 'axios';
+import http from '../../http';
 import Listing from './Listing';
 import '../../css/Listing.css';
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
@@ -54,7 +54,7 @@ const Listings = () => {
             if (listings.length === 0 && userListings.length === 0) {
                 setLoading(true);
             }
-            const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/scrape`, { withCredentials: true });
+            const response = await http.get(`${process.env.REACT_APP_BACKEND_URL}/scrape`);
             const data = asArray(response.data);
             const warming = (response.status === 202) || (Array.isArray(data) && data.length === 0);
 
@@ -107,7 +107,7 @@ const Listings = () => {
 
     const grabUserListings = useCallback(async () => {
         try {
-            const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, { withCredentials: true });
+            const response = await http.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`);
             const data = asArray(response.data);
             setUserListings(data);
             localStorage.setItem('userListings', JSON.stringify(data));
@@ -177,7 +177,7 @@ const Listings = () => {
     const grabSavedListings = async () => {
         try {
             // Fetch the saved listings for the logged-in user
-            const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/accountpagesavedlistings`, { withCredentials: true });
+            const response = await http.get(`${process.env.REACT_APP_BACKEND_URL}/accountpagesavedlistings`);
             setSavedListings(asArray(response.data));
         } catch (err) {
             console.error('Error fetching saved listings:', err);

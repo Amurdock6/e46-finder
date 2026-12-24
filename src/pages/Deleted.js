@@ -4,7 +4,7 @@ import { faCircleArrowLeft, faRectangleXmark } from '@fortawesome/free-solid-svg
 import { useNavigate } from 'react-router'
 import NavBar from "../componets/NavBar/NavBar"
 import Footer from '../componets/Footer/Footer'
-import axios from "axios"
+import http from "../http"
 import '../css/Logout.css'
 
 const Deleted = () => {
@@ -18,9 +18,7 @@ const Deleted = () => {
     // Send request to delete users account
     const deleteAccount = async () => {
         try {
-            await axios.delete(`${process.env.REACT_APP_BACKEND_URL}/delete`, {
-                withCredentials: true
-            });
+            await http.delete(`${process.env.REACT_APP_BACKEND_URL}/delete`);
 
             navigate('/accountdeleted');
         } catch (error) {

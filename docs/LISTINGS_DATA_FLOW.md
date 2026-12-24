@@ -17,7 +17,7 @@ Scraping (middleware/scraper.js)
 - Target: `https://bringatrailer.com/bmw/e46/?q=e46%2F`.
 - Extract per card: `car`, `link`, `price` (or "Open for Bidding"), `picture`, and countdown label `timeLeft`.
 - Day label adjustment: If the countdown is day‑based (no colons) and matches `/(\d+)\s*day(s)?/i`, the label is increased by +1 day for UI parity (e.g., "2 days" becomes "3 days"). hh:mm:ss strings are not changed.
-- Enrichment: For the first N listings (`SCRAPE_ENRICH_LIMIT`, default 5), requests each detail page with axios to parse `location`, `mileage`, and `transmission` from the Essentials area.
+- Enrichment: For the first N listings (`SCRAPE_ENRICH_LIMIT`, default 5), requests each detail page with native `fetch` to parse `location`, `mileage`, and `transmission` from the Essentials area.
 - Output object shape: `{ site: 'Bring a Trailer', car, link, price, picture, timeLeft, location, trans, mileage, postNum }`.
 - Watchdog: A timeout (`SCRAPE_TIMEOUT_MS`, default ~25s) aborts long runs. Browser is always closed in finally.
 

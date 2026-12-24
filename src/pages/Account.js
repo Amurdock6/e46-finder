@@ -4,7 +4,7 @@
  * - Renders saved listings with Listing component; save button hidden and unsave shown.
  * - Saved `timeleft` is an absolute Date from the backend; Listing handles countdown display.
  */
-import axios from "axios"
+import http from "../http"
 import NavBar from "../componets/NavBar/NavBar"
 import Footer from '../componets/Footer/Footer'
 import Listing from '../componets/Listings/Listing'
@@ -28,7 +28,7 @@ function Account() {
 
     useEffect(() => {
       const fetchUsername = async () => {
-        axios.get(`${process.env.REACT_APP_BACKEND_URL}/accountpageusername`, { withCredentials: true })
+        http.get(`${process.env.REACT_APP_BACKEND_URL}/accountpageusername`)
         
           .then(res => {
               setUsername(res.data)
@@ -42,7 +42,7 @@ function Account() {
     const grabListings = async () => {
 
         try {
-            var grabListingsData = await (await axios.get(`${process.env.REACT_APP_BACKEND_URL}/accountpagesavedlistings`, { withCredentials: true })).data
+            var grabListingsData = await (await http.get(`${process.env.REACT_APP_BACKEND_URL}/accountpagesavedlistings`)).data
             grabListingsData = asArray(grabListingsData);
             setListings(grabListingsData)
             setLoading(true);
@@ -60,7 +60,7 @@ function Account() {
     useEffect(() => {
         const grabUserListings = async () => {
             try {
-                const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, { withCredentials: true });
+                const response = await http.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`);
                 setUserListings(asArray(response.data));
             } catch (err) {
                 console.error('Error fetching user listings:', err);
@@ -239,7 +239,7 @@ function Account() {
                                         if (!confirmId) return;
                                         setDeletingId(confirmId);
                                         try {
-                                            await axios.delete(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${confirmId}`, { withCredentials: true });
+                                            await http.delete(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${confirmId}`);
                                             setUserListings(prev => prev.filter(l => (l.listingId || l.postNum || '') !== confirmId));
                                         } catch (err) {
                                             console.error('Delete listing failed:', err);

@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router'
 import { useNavigate } from 'react-router'
 import '../css/forgotandreset.css'
 import { useState } from 'react'
-import axios from 'axios'
+import http from '../http'
 import validator from 'validator';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faKey, faEnvelope, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
@@ -17,8 +17,7 @@ const ForgotPassword = () => {
 
     const login = async () => {
         try {
-            await axios.post(`${process.env.REACT_APP_BACKEND_URL}/forgot`, {
-                withCredentials: true,
+            await http.post(`${process.env.REACT_APP_BACKEND_URL}/forgot`, {
                 email: email,
             }).then(() => {
                 setEmailsent(true);

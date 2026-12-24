@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import { useNavigate } from 'react-router';
-import axios from 'axios';
+import http from '../http';
 
 const GoogleSignIn = ({ keepMeLoggedIn, text = 'continue_with' }) => {
     const navigate = useNavigate();
@@ -22,13 +22,12 @@ const GoogleSignIn = ({ keepMeLoggedIn, text = 'continue_with' }) => {
         setIsSubmitting(true);
 
         try {
-            await axios.post(
+            await http.post(
                 `${process.env.REACT_APP_BACKEND_URL}/googlelogin`,
                 {
                     idToken: credentialResponse.credential,
                     keepmeloggedin: keepMeLoggedIn,
-                },
-                { withCredentials: true }
+                }
             );
             navigate('/account');
         } catch (error) {

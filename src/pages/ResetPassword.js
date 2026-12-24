@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Route, Routes, Link, useParams } from 'react-r
 import { useNavigate } from 'react-router'
 import '../css/forgotandreset.css'
 import { useState } from 'react'
-import axios from 'axios'
+import http from '../http'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUnlockKeyhole, faLock, faCheck, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 
@@ -18,8 +18,7 @@ const ResetPassword = (props) => {
 
     const resetPassword = async () => {
         try {
-            await axios.patch(`${process.env.REACT_APP_BACKEND_URL}/reset`, {
-                withCredentials: true,
+            await http.patch(`${process.env.REACT_APP_BACKEND_URL}/reset`, {
                 password: passwordRes,
                 confpassword: confirmationPassword,
                 reset_id: reset_id

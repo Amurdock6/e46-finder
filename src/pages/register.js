@@ -4,7 +4,7 @@ import '../css/loginandregister.css'
 import '../css/register.css'
 import sideIamge from '../pictures/register.webp';
 import { useState } from 'react'
-import axios from 'axios';
+import http from '../http';
 import validator from 'validator';
 import GoogleSignIn from '../componets/GoogleSignIn';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -33,7 +33,7 @@ const Register = () => {
     // Sends Registration form data to API
     const register = async () => {
         try {
-            await axios.post(
+            await http.post(
                 `${process.env.REACT_APP_BACKEND_URL}/register`,
                 {
                     email: emailReg,
@@ -41,10 +41,9 @@ const Register = () => {
                     password: passwordReg,
                     confpassword: confirmationPasswordReg,
                     keepmeloggedin: keepMeLoggedIn
-                },
-                { withCredentials: true }
+                }
             ).then(async () => {
-                return await axios.get(`${process.env.REACT_APP_BACKEND_URL}`, { withCredentials: true }).then((res) => {
+                return await http.get(`${process.env.REACT_APP_BACKEND_URL}`).then((res) => {
                 }).then(() => {
                     navigate('/account');
                 });
