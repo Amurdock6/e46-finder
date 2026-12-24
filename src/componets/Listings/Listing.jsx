@@ -10,7 +10,7 @@ import CountdownTimer from './CountDown';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBookmark, faRectangleXmark } from '@fortawesome/free-solid-svg-icons';
 import Tooltip from '@mui/material/Tooltip';
-import axios from 'axios';
+import http from '../../http';
 import { useNavigate } from 'react-router';
 import { useEffect, useCallback, useRef, useMemo } from 'react';
 
@@ -158,21 +158,17 @@ const Listing = (props) => {
     const save = async () => {
         if (loggedInCookie) {
             try {
-                const res = await axios(`${process.env.REACT_APP_BACKEND_URL}/savelisting`, {
-                    method: "post",
-                    data: {
-                        link: link,
-                        car: car,
-                        price: price,
-                        picture: picture,
-                        timeleft: timeleft,
-                        site: site,
-                        mileage: mileage,
-                        location: location,
-                        trans: trans,
-                        postNum: postNum
-                    },
-                    withCredentials: true
+                const res = await http.post(`${process.env.REACT_APP_BACKEND_URL}/savelisting`, {
+                    link: link,
+                    car: car,
+                    price: price,
+                    picture: picture,
+                    timeleft: timeleft,
+                    site: site,
+                    mileage: mileage,
+                    location: location,
+                    trans: trans,
+                    postNum: postNum
                 });
 
                 if (res.status === 200) {
@@ -209,14 +205,10 @@ const Listing = (props) => {
 
         (async () => {
             try {
-                await axios(`${process.env.REACT_APP_BACKEND_URL}/savelisting/update`, {
-                    method: "post",
-                    data: {
-                        link: link,
-                        postNum: postNum,
-                        timeleft: timeStr
-                    },
-                    withCredentials: true
+                await http.post(`${process.env.REACT_APP_BACKEND_URL}/savelisting/update`, {
+                    link: link,
+                    postNum: postNum,
+                    timeleft: timeStr
                 });
                 didRequestUpdate.current = true;
             } catch (e) {

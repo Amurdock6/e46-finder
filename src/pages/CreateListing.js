@@ -5,7 +5,7 @@
  * - Posts to the backend create-listing endpoint; shows inline validation and success/error states.
  */
 import { useState } from 'react';
-import axios from 'axios';
+import http from '../http';
 import { useNavigate } from 'react-router';
 import NavBar from '../componets/NavBar/NavBar';
 import Footer from '../componets/Footer/Footer';
@@ -160,13 +160,10 @@ const CreateListing = () => {
                 cleanImageUrls.forEach((url) => formData.append('imageUrls', url));
                 uploadFiles.forEach((file) => formData.append('images', file));
 
-                await axios.post(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, formData, {
-                    withCredentials: true,
-                    headers: { 'Content-Type': 'multipart/form-data' },
-                });
+                await http.post(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, formData);
             } else {
                 const payload = { ...baseFields, images: cleanImageUrls };
-                await axios.post(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, payload, { withCredentials: true });
+                await http.post(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, payload);
             }
 
             setSuccess('Listing created! It will now appear on the Listings page.');

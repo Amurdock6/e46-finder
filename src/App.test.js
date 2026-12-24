@@ -8,7 +8,7 @@ beforeEach(() => {
   localStorage.clear();
 });
 
-vi.mock('axios', () => ({
+vi.mock('./http', () => ({
   default: {
     get: vi.fn((url) => Promise.resolve({
       status: 200,

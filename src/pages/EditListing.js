@@ -5,7 +5,7 @@
  * - Supports 1-5 images via URLs and/or local uploads (multipart when files present).
  */
 import { useEffect, useState, useMemo } from 'react';
-import axios from 'axios';
+import http from '../http';
 import { useNavigate, useParams } from 'react-router';
 import NavBar from '../componets/NavBar/NavBar';
 import Footer from '../componets/Footer/Footer';
@@ -101,11 +101,11 @@ const EditListing = () => {
                 // Preferred: backend supports GET /userlistings/:id
                 let data = null;
                 try {
-                    const resp = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanListingId}`, { withCredentials: true });
+                    const resp = await http.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanListingId}`);
                     data = resp.data;
                 } catch (_) {
                     // Fallback: fetch all and find locally
-                    const resp = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`, { withCredentials: true });
+                    const resp = await http.get(`${process.env.REACT_APP_BACKEND_URL}/userlistings`);
                     const arr = resp.data || [];
                     data = arr.find(l => (l.listingId === cleanListingId));
                 }
@@ -201,13 +201,10 @@ const EditListing = () => {
                 cleanImageUrls.forEach((url) => formData.append('imageUrls', url));
                 uploadFiles.forEach((file) => formData.append('images', file));
 
-                await axios.put(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanListingId}`, formData, {
-                    withCredentials: true,
-                    headers: { 'Content-Type': 'multipart/form-data' },
-                });
+                await http.put(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanListingId}`, formData);
             } else {
                 const payload = { ...baseFields, images: cleanImageUrls };
-                await axios.put(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanListingId}`, payload, { withCredentials: true });
+                await http.put(`${process.env.REACT_APP_BACKEND_URL}/userlistings/${cleanListingId}`, payload);
             }
             setSuccess('Listing updated!');
             setTimeout(() => navigate('/account'), 800);

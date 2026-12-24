@@ -5,7 +5,7 @@
  * - Includes a full-screen dark background layer under the links.
  */
 import { Link, useLocation, useNavigate } from 'react-router';
-import axios from 'axios';
+import http from '../../http';
 // import {  googleLogout } from '@react-oauth/google';
 import './NavLinks.css'
 
@@ -37,9 +37,7 @@ const MobileNavLinks = (props) => {
     // Logout logic
     const handleLogout = async () => {
         try {
-            await axios.get(`${process.env.REACT_APP_BACKEND_URL}/googlelogout`, {
-                withCredentials: true,
-            });
+            await http.get(`${process.env.REACT_APP_BACKEND_URL}/googlelogout`);
             navigate('/logout');
         } catch (error) {
             console.log(error);

@@ -1,4 +1,4 @@
-import axios from 'axios'
+import http from '../http'
 import { Outlet, Navigate } from "react-router"
 import { useEffect, useState } from 'react'
 
@@ -8,7 +8,7 @@ const useAuth = () => {
   useEffect(() => {
       const fetchAuthData = async () => {
           try {
-              const resp = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/auth`, { withCredentials: true });
+              const resp = await http.get(`${process.env.REACT_APP_BACKEND_URL}/auth`);
 
               if (resp.data === true) {
                   setData(true);

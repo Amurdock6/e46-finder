@@ -2,7 +2,7 @@ import Logo from '../../logos-icons/e46-logo.jpg'
 import { Link, useLocation } from 'react-router'
 // import { googleLogout } from '@react-oauth/google';
 import { useNavigate } from 'react-router'
-import axios from 'axios'
+import http from '../../http'
 
 const NavLinks = () => {
     let navigate = useNavigate();
@@ -34,9 +34,7 @@ const NavLinks = () => {
     // Logs out the current user
     const handleLogout = async () => {
         try {
-            await axios.get(`${process.env.REACT_APP_BACKEND_URL}/googlelogout`, {
-                withCredentials: true
-            });
+            await http.get(`${process.env.REACT_APP_BACKEND_URL}/googlelogout`);
             // googleLogout(); // Calls Google's logout logic
             navigate('/logout');
         } catch (error) {

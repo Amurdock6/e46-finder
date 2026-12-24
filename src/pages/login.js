@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useNavigate } from 'react-router'
 import '../css/loginandregister.css'
 import { useState } from 'react'
-import axios from 'axios'
+import http from '../http'
 import validator from 'validator';
 import GoogleSignIn from '../componets/GoogleSignIn';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -21,16 +21,15 @@ const Login = () => {
 
     const login = async () => {
         try {
-            await axios.post(
+            await http.post(
                 `${process.env.REACT_APP_BACKEND_URL}/login`,
                 {
                     email: email,
                     password: password,
                     keepmeloggedin: keepMeLoggedIn,
-                },
-                { withCredentials: true }
+                }
             ).then(async () => {
-                return await axios.get(`${process.env.REACT_APP_BACKEND_URL}`, { withCredentials: true }).then((res) => {
+                return await http.get(`${process.env.REACT_APP_BACKEND_URL}`).then((res) => {
 
                 }).then(() => {
                     navigate('/account');
